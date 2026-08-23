@@ -14,28 +14,28 @@ A production-grade, high-throughput LLM Gateway & Evaluation Proxy built with **
 
 ```mermaid
 flowchart TD
-    Client["Client Application"] -->|HTTP / SSE Request| AuthMW["API Key Authentication Middleware"]
-    AuthMW --> Sanitizer["PII Sanitizer (Zero-Retention Masking)"]
-    Sanitizer --> CacheCheck{"Semantic Cache Lookup (Redis HNSW)"}
+    Client["Client Application"] -->|"HTTP / SSE Request"| AuthMW["API Key Auth Middleware"]
+    AuthMW --> Sanitizer["PII Sanitizer"]
+    Sanitizer --> CacheCheck{"Semantic Cache Lookup"}
     
-    CacheCheck -->|Cache Hit (Cosine Distance <= 0.08)| CacheReturn["Return Cached Response / SSE Stream"]
+    CacheCheck -->|"Cache Hit - Cosine Dist ≤ 0.08"| CacheReturn["Return Cached Response"]
     CacheReturn --> Client
     
-    CacheCheck -->|Cache Miss| IntentRouter["Intent Heuristics Router"]
-    IntentRouter --> CircuitBreaker["Circuit Breaker & Resilience Manager"]
+    CacheCheck -->|"Cache Miss"| IntentRouter["Intent Heuristics Router"]
+    IntentRouter --> CircuitBreaker["Circuit Breaker"]
     
     CircuitBreaker --> FallbackCascade{"Provider Fallback Chain"}
-    FallbackCascade -->|Primary (e.g. Gemini / Claude / GPT-4o)| LLM1["Active Provider Adapter"]
-    FallbackCascade -->|On 429 RateLimit or Failure| LLM2["Secondary Provider Adapter"]
-    FallbackCascade -->|Local / Testing Safe Net| MockLLM["MockProvider (Deterministic)"]
+    FallbackCascade -->|"Primary - Gemini / Claude / GPT-4o"| LLM1["Active Provider Adapter"]
+    FallbackCascade -->|"On 429 RateLimit or Failure"| LLM2["Secondary Provider Adapter"]
+    FallbackCascade -->|"Local / Testing"| MockLLM["MockProvider"]
     
-    LLM1 --> ResponseGen["Response Aggregator & SSE Formatter"]
+    LLM1 --> ResponseGen["Response Aggregator"]
     LLM2 --> ResponseGen
     MockLLM --> ResponseGen
     
-    ResponseGen --> AsyncStore["Async Semantic Cache Store"]
+    ResponseGen --> AsyncStore["Async Cache Store"]
     AsyncStore -.-> RedisStore[("Redis Vector DB")]
-    ResponseGen --> Metrics["Prometheus Telemetry & OpenTelemetry Tracing"]
+    ResponseGen --> Metrics["Prometheus + OpenTelemetry"]
     ResponseGen --> Client
 ```
 
@@ -300,8 +300,4 @@ llm-eval-proxy/
 └── README.md                      # Project documentation
 ```
 
----
 
-## License
-
-MIT License. Designed for high-throughput LLM gateway production workloads.
