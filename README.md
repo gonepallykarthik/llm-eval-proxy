@@ -1,12 +1,12 @@
 # LLM Evaluation Gateway & Proxy
 
-[![CI & Evaluation Gate](https://github.com/org/llm-eval-proxy/actions/workflows/eval-gate.yml/badge.svg)](https://github.com/org/llm-eval-proxy/actions)
+[![CI & Evaluation Gate](https://github.com/gonepallykarthik/llm-eval-proxy/actions/workflows/eval-gate.yml/badge.svg)](https://github.com/gonepallykarthik/llm-eval-proxy/actions)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
 [![Redis Stack](https://img.shields.io/badge/Redis-Vector_Search-DC382D.svg)](https://redis.io)
 [![DeepEval](https://img.shields.io/badge/DeepEval-CI_Gate-orange.svg)](https://deepeval.confident-ai.com)
 
-A production-grade, high-throughput LLM Gateway & Evaluation Proxy built with **Python 3.12+**, **FastAPI**, **Redis Vector Search (RediSearch HNSW)**, and **DeepEval**. Provides intelligent semantic caching, zero-retention PII sanitization, intent-based dynamic routing, circuit-breaker failover, and automated CI/CD evaluation gates.
+A high-throughput LLM Gateway & Evaluation Proxy built with **Python 3.12+**, **FastAPI**, **Redis Vector Search (RediSearch HNSW)**, and **DeepEval**. Provides intelligent semantic caching, zero-retention PII sanitization, intent-based dynamic routing, circuit-breaker failover, and automated CI/CD evaluation gates.
 
 ---
 
@@ -59,7 +59,7 @@ Ensure [Docker](https://docs.docker.com/get-docker/) and Docker Compose are inst
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/org/llm-eval-proxy.git
+git clone https://github.com/gonepallykarthik/llm-eval-proxy.git
 cd llm-eval-proxy
 
 # 2. Launch Gateway and Redis Vector Stack
