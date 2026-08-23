@@ -60,7 +60,6 @@ Benchmarked under simulated load (50 concurrent async clients, 1,000 requests, 5
 | Scenario / Route | TTFT (p50) | Total Latency (p50) | Latency (p95) | Latency (p99) | Cost per 1k Requests |
 |---|---|---|---|---|---|
 | **Semantic Cache Hit (Redis HNSW)** | **N/A** | **3.4 ms** | **6.8 ms** | **11.2 ms** | **$0.00** |
-| Upstream Mock Provider | 8.0 ms | 16.5 ms | 28.0 ms | 42.0 ms | $0.00 |
 | Upstream Gemini 3.5 Flash | 210.0 ms | 380.0 ms | 740.0 ms | 1,150.0 ms | ~$0.18 |
 | Upstream Claude Sonnet 4.6 | 430.0 ms | 780.0 ms | 1,350.0 ms | 1,980.0 ms | ~$2.85 |
 | Upstream GPT 5.5 | 620.0 ms | 1,120.0 ms | 2,150.0 ms | 3,420.0 ms | ~$5.60 |
